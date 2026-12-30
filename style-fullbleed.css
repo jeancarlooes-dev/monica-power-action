@@ -1,0 +1,133 @@
+/* Variante de abertura: vídeo em tela inteira, em reprodução contínua. */
+.fullbleed-static .film{height:100svh;min-height:620px}
+.fullbleed-static .film-stage{position:relative;top:auto;height:100svh;min-height:620px}
+.fullbleed-static .film-video{object-fit:cover;object-position:center 45%}
+.fullbleed-static .film-copy.active{max-width:650px}
+@media(max-width:700px){.fullbleed-static .film,.fullbleed-static .film-stage{min-height:100svh}.fullbleed-static .film-copy{width:auto}}
+
+/* Destaque cinematográfico para as imagens e áreas de contato. */
+:root{--accent:#c8f13f;--lime:#c8f13f;--yellow:#ffd43b}
+.cinema-photo{transition:transform .65s cubic-bezier(.2,.75,.25,1),filter .65s ease;transform-origin:center;background-size:cover,auto 100%,cover}
+.cinema-photo::before{transition:opacity .65s ease}
+.cinema-photo::after{inset:18px;border:2px solid var(--lime);box-shadow:0 0 0 1px rgba(255,212,59,.2),0 0 24px rgba(200,241,63,.12);animation:cinemaFramePulse 3.2s ease-in-out infinite;transition:inset .5s ease,border-color .4s ease,box-shadow .5s ease}
+.cinema-photo.is-highlighted,.cinema-photo:hover,.cinema-photo:focus-within{transform:scale(1.012);filter:saturate(1.12) contrast(1.035);z-index:2;background-size:cover,auto 110%,cover}
+.cinema-photo.is-highlighted::before,.cinema-photo:hover::before,.cinema-photo:focus-within::before{opacity:.68}
+.cinema-photo.is-highlighted::after,.cinema-photo:hover::after,.cinema-photo:focus-within::after{inset:12px;border-color:var(--yellow);box-shadow:0 0 0 1px rgba(200,241,63,.35),0 0 34px rgba(200,241,63,.24)}
+@keyframes cinemaFramePulse{0%,100%{border-color:var(--lime);box-shadow:0 0 0 1px rgba(255,212,59,.22),0 0 20px rgba(200,241,63,.12)}50%{border-color:var(--yellow);box-shadow:0 0 0 1px rgba(200,241,63,.3),0 0 28px rgba(255,212,59,.18)}}
+.contact .eyebrow,.contact h2,.contact-grid>div>p:not(.eyebrow,.sample-note),.contact-detail{animation:contactColorLoop 7s ease-in-out infinite}
+.contact h2{animation-duration:6s;transition:transform .35s ease}
+.contact h2:hover{transform:translateX(6px);animation-duration:2.2s}
+.contact .eyebrow{animation-delay:-1.4s}.contact-grid>div>p:not(.eyebrow,.sample-note){animation-delay:-2.8s}.contact-detail{animation-delay:-4s}
+@keyframes contactColorLoop{0%,100%{color:var(--text)}34%{color:var(--lime)}68%{color:var(--yellow)}}
+.contact .button{min-height:64px;padding:0 28px;font-size:18px;font-weight:700;letter-spacing:.01em;box-shadow:0 8px 24px rgba(200,241,63,.16)}
+.contact .button:hover{background:var(--yellow);box-shadow:0 12px 32px rgba(255,212,59,.25);transform:translateY(-3px) scale(1.025)}
+.contact-signature{isolation:isolate;overflow:hidden;padding:34px 26px 30px 30px;border:1px solid rgba(200,241,63,.35);border-left:3px solid var(--lime);background-color:#151a16;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.34) 0 1px,transparent 1px 5px),linear-gradient(135deg,#1a201b,#101310 60%,#20251e);box-shadow:inset 0 0 42px rgba(0,0,0,.34),0 14px 38px rgba(0,0,0,.18)}
+.contact-signature::after{position:absolute;z-index:-1;content:"";right:-44px;top:-58px;width:190px;height:190px;border:1px solid rgba(200,241,63,.12);transform:rotate(45deg);box-shadow:0 0 0 12px rgba(255,212,59,.025),0 0 0 24px rgba(200,241,63,.025)}
+.footer{background-color:#151a16;background-image:linear-gradient(120deg,rgba(200,241,63,.035),transparent 45%),linear-gradient(180deg,#1b211c,#121512);padding-top:76px}
+.footer-main{padding-bottom:58px}
+.footer-brand>p{font-size:16px;line-height:1.7;max-width:330px}
+.footer-nav,.footer-contact,.footer-social{font-size:16px;gap:13px}
+.footer-label{font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.footer-contact .footer-phone{font-size:18px;font-weight:600}
+.footer-contact .footer-action{min-height:54px;padding:0 20px;font-size:15px;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s}
+.footer-contact .footer-action:hover{background:var(--yellow);transform:translateY(-2px);box-shadow:0 8px 22px rgba(200,241,63,.2)}
+.footer-social>a{font-size:17px;font-weight:600}
+.footer-bottom{font-size:14px;padding-top:24px}
+.footer-bottom a{font-weight:600;transition:color .2s,transform .2s}
+.footer-bottom a:hover{transform:translateY(-2px)}
+@media(max-width:700px){.cinema-photo.is-highlighted,.cinema-photo:hover,.cinema-photo:focus-within{transform:scale(1.006);background-size:cover,auto 106%,cover}.contact-signature{padding:28px 18px 25px 22px}.contact .button{width:100%;min-height:62px;font-size:18px}.footer{padding-top:58px}.footer-main{gap:36px 20px}.footer-brand>p{font-size:16px}.footer-nav,.footer-contact,.footer-social{font-size:15px}.footer-label{font-size:13px}.footer-contact .footer-phone{font-size:17px}.footer-contact .footer-action{min-height:54px;font-size:15px}.footer-bottom{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.cinema-photo::after,.cinema-photo,.contact .eyebrow,.contact h2,.contact-grid>div>p:not(.eyebrow,.sample-note),.contact-detail{animation:none;transition:none}.contact .button:hover,.footer-contact .footer-action:hover{transform:none}}
+/* Carbono e CTAs unificados. */
+:root{--accent:#c8f13f;--lime:#c8f13f;--yellow:#ffd43b;--pink:#ff4fa3;--red:#ff4055;--blue:#39a8ff}
+body,.statement,.quote,.contact,.footer,.topbar.scrolled{background-color:#171b18;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px),linear-gradient(135deg,rgba(38,43,38,.62),rgba(17,20,18,.88))}
+.statement,.quote,.contact{background-blend-mode:screen,normal,normal}
+.button,.footer-contact .footer-action{position:relative;isolation:isolate;overflow:hidden;min-height:58px;padding:0 24px;border:1px solid rgba(255,255,255,.12);border-radius:3px;background:linear-gradient(110deg,#c8f13f,#d8ff58 52%,#c8f13f);background-size:180% 100%;color:#141811!important;font-size:16px;font-weight:700;letter-spacing:.015em;box-shadow:0 6px 22px rgba(200,241,63,.16);transition:background-position .45s ease,transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.button::before,.footer-contact .footer-action::before{position:absolute;z-index:-1;content:"";inset:0 auto 0 -70%;width:45%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transition:left .55s ease}
+.button:hover,.button:focus-visible,.footer-contact .footer-action:hover,.footer-contact .footer-action:focus-visible{transform:translateY(-3px) scale(1.035);background-position:100% 0;border-color:var(--yellow);box-shadow:0 12px 30px rgba(200,241,63,.3),0 0 0 2px rgba(255,212,59,.25);outline:none}
+.button:hover::before,.button:focus-visible::before,.footer-contact .footer-action:hover::before,.footer-contact .footer-action:focus-visible::before{left:130%}
+.button span,.footer-contact .footer-action span{display:inline-block;transition:transform .24s ease}
+.button:hover span,.footer-contact .footer-action:hover span{transform:translate(3px,-2px)}
+.text-link.button{display:inline-flex;margin-top:20px;padding:0 24px;border:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.button-small{min-height:48px;padding:0 20px}
+.cinema-photo::after{inset:16px;border:4px solid var(--lime);box-shadow:0 0 0 2px rgba(255,212,59,.2),0 0 26px rgba(200,241,63,.22);animation:cinemaSpectrum 5.2s linear infinite}
+.cinema-photo.is-highlighted::after,.cinema-photo:hover::after,.cinema-photo:focus-within::after{inset:9px;border-width:5px;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 38px rgba(255,79,163,.32)}
+@keyframes cinemaSpectrum{0%{border-color:var(--lime);box-shadow:0 0 0 2px rgba(200,241,63,.2),0 0 25px rgba(200,241,63,.24)}20%{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,212,59,.2),0 0 27px rgba(255,212,59,.24)}40%{border-color:var(--pink);box-shadow:0 0 0 2px rgba(255,79,163,.2),0 0 29px rgba(255,79,163,.25)}60%{border-color:var(--red);box-shadow:0 0 0 2px rgba(255,64,85,.2),0 0 31px rgba(255,64,85,.25)}80%{border-color:var(--blue);box-shadow:0 0 0 2px rgba(57,168,255,.2),0 0 29px rgba(57,168,255,.24)}100%{border-color:var(--lime);box-shadow:0 0 0 2px rgba(200,241,63,.2),0 0 25px rgba(200,241,63,.24)}}
+@media(max-width:700px){.button,.footer-contact .footer-action{min-height:56px;padding:0 20px;font-size:16px}.button-small{min-height:44px}.cinema-photo::after{inset:12px;border-width:3px}.cinema-photo.is-highlighted::after,.cinema-photo:hover::after,.cinema-photo:focus-within::after{inset:8px;border-width:4px}}
+@media(prefers-reduced-motion:reduce){.button,.footer-contact .footer-action,.button::before,.footer-contact .footer-action::before,.button span,.cinema-photo::after{animation:none;transition:none}}
+/* Tipografia ampliada e ciclo cromático em ritmo moderado. */
+@keyframes limeGoldText{0%,100%{color:#d5f65b;text-shadow:0 0 9px rgba(200,241,63,.2)}50%{color:#ffe36a;text-shadow:0 0 12px rgba(255,212,59,.26)}}
+@keyframes titleLimeGoldGlow{0%,100%{text-shadow:0 0 12px rgba(200,241,63,.48),0 0 30px rgba(200,241,63,.2)}50%{text-shadow:0 0 16px rgba(255,212,59,.62),0 0 36px rgba(255,212,59,.3)}}
+.film-copy h1{animation:titleLimeGoldGlow 6.5s ease-in-out infinite;transition:transform .35s ease}
+.film-copy h1:hover{transform:translateX(5px) scale(1.015)}
+.film-copy p:not(.large){font-size:clamp(18px,2vw,21px);line-height:1.65;max-width:500px}
+.eyebrow{font-size:clamp(15px,1.5vw,17px);font-weight:700;letter-spacing:.14em;animation:limeGoldText 8s ease-in-out infinite}
+.lead{font-size:clamp(21px,2.2vw,25px);line-height:1.65;animation:limeGoldText 8s ease-in-out infinite;animation-delay:-2s}
+.session-grid>div>p:not(.eyebrow){font-size:clamp(18px,1.6vw,20px);line-height:1.7;animation:limeGoldText 8s ease-in-out infinite;animation-delay:-1.5s}
+.observations p{font-size:clamp(16px,1.35vw,18px);line-height:1.65;animation:limeGoldText 8s ease-in-out infinite}
+.observations li:nth-child(2) p{animation-delay:-2.6s}.observations li:nth-child(3) p{animation-delay:-4.4s}
+.cinema-photo__copy>p:not(.eyebrow){font-size:clamp(19px,1.8vw,22px);line-height:1.65;animation:limeGoldText 8s ease-in-out infinite;animation-delay:-3s}
+.contact-grid>div>p:not(.eyebrow,.sample-note),.contact-detail{font-size:clamp(18px,1.7vw,20px);line-height:1.7;animation:limeGoldText 8s ease-in-out infinite;animation-delay:-3.8s}
+.signature-kicker{font-size:15px;animation:limeGoldText 8s ease-in-out infinite;animation-delay:-1s}
+.signature-copy{font-size:clamp(19px,1.7vw,22px);line-height:1.55;animation:limeGoldText 8s ease-in-out infinite;animation-delay:-5s}
+.footer-brand>p{font-size:clamp(17px,1.4vw,19px);line-height:1.7;animation:limeGoldText 8s ease-in-out infinite;animation-delay:-4.5s}
+.contact .eyebrow,.contact-grid>div>p:not(.eyebrow,.sample-note),.contact-detail{animation-name:limeGoldText}
+@media(max-width:700px){.film-copy p:not(.large){font-size:18px;line-height:1.6}.eyebrow{font-size:15px;letter-spacing:.11em}.lead{font-size:20px;line-height:1.65}.session-grid>div>p:not(.eyebrow){font-size:18px;line-height:1.65}.observations p{font-size:16px;line-height:1.6}.cinema-photo__copy>p:not(.eyebrow){font-size:18px;line-height:1.6}.contact-grid>div>p:not(.eyebrow,.sample-note),.contact-detail{font-size:17px}.signature-kicker{font-size:14px}.signature-copy{font-size:19px}.footer-brand>p{font-size:16px;line-height:1.65}}
+@media(prefers-reduced-motion:reduce){.film-copy h1,.eyebrow,.lead,.session-grid>div>p:not(.eyebrow),.observations p,.cinema-photo__copy>p:not(.eyebrow),.contact-grid>div>p:not(.eyebrow,.sample-note),.contact-detail,.signature-kicker,.signature-copy,.footer-brand>p{animation:none;color:var(--text);text-shadow:none}}
+
+/* Vídeos de seção: carregam perto da tela e cobrem o quadro em desktop e mobile. */
+.cinema-photo{isolation:isolate}
+.cinema-photo .cinema-video{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#171b18;transform:scale(1.001);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.cinema-photo::before{z-index:1;pointer-events:none}
+.cinema-photo__copy{z-index:2}
+.cinema-photo::after{z-index:3}
+.cinema-photo.is-highlighted .cinema-video,.cinema-photo:hover .cinema-video,.cinema-photo:focus-within .cinema-video{transform:scale(1.045);filter:saturate(1.12)}
+@media(max-width:700px){.cinema-photo .cinema-video{object-position:center}.cinema-photo.is-highlighted .cinema-video{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.cinema-photo .cinema-video{transition:none;transform:none}}
+
+/* Cabeçalho com assinatura maior e textura de carbono. */
+.topbar{background-color:#171b18;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px),linear-gradient(135deg,rgba(38,43,38,.62),rgba(17,20,18,.9));}
+.topbar.scrolled{background-color:#171b18;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 0 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.28) 0 1px,transparent 0 4px),linear-gradient(135deg,#20251f,#121512)}
+.topbar>.brand{width:min(380px,calc(100vw - 130px));min-height:58px;justify-content:center;padding:7px 18px 7px 22px;background:linear-gradient(90deg,rgba(200,241,63,.035),rgba(0,0,0,.08));border-left:3px solid var(--lime)}
+.topbar>.brand::before{display:none}
+.topbar>.brand .brand-name{font-size:clamp(31px,3.5vw,40px)}
+.topbar>.brand .brand-sub{color:var(--lime);font-size:14px;letter-spacing:.22em;text-shadow:0 0 8px rgba(200,241,63,.38),0 0 18px rgba(200,241,63,.14)}
+
+/* Vídeo compacto de agachamento na seção de método. */
+.method-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.72fr);gap:clamp(30px,7vw,100px);align-items:center}
+.method-copy,.method-media{min-width:0}
+.method-media{position:relative;margin:0;width:100%;max-width:440px;justify-self:end;padding:10px;border:3px solid var(--lime);background:#111512;box-shadow:0 0 0 2px rgba(255,212,59,.17),0 0 28px rgba(200,241,63,.14);animation:cinemaSpectrum 6s linear infinite;overflow:hidden}
+.method-video{display:block;width:100%;aspect-ratio:4/5;max-height:470px;object-fit:cover;background:#171b18}
+.method-media figcaption{padding:11px 4px 3px;color:#d7ed80;font-size:13px;font-weight:600;letter-spacing:.05em}
+
+/* Retrato da treinadora integrado ao cartão de contato. */
+.contact-signature{position:relative;display:flex;flex-direction:column;gap:0;max-width:520px;padding:10px;border:1px solid rgba(200,241,63,.36);border-left:3px solid var(--lime);background:#151a16;box-shadow:inset 0 0 42px rgba(0,0,0,.34),0 14px 38px rgba(0,0,0,.18)}
+.contact-photo{display:block;position:static;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center center;background:#20241f}
+.contact-signature::before{display:none}
+.signature-content{position:relative;inset:auto;padding:22px 18px 18px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),linear-gradient(135deg,#1b211c,#121512)}
+.signature-kicker{font-size:15px}.signature-name{font-size:clamp(60px,7vw,92px)}.signature-copy{font-size:clamp(19px,1.7vw,22px)}
+
+/* Marca mais presente no rodapé. */
+.footer-brand .brand{padding:10px 16px 10px 22px;border-left:4px solid var(--lime);background:linear-gradient(90deg,rgba(200,241,63,.06),transparent)}
+.footer-brand .brand::before{display:none}
+.footer-brand .brand-name{font-size:clamp(42px,5vw,56px);line-height:.92}
+.footer-brand .brand-sub{margin-top:7px;color:var(--lime);font-size:14px;letter-spacing:.24em;text-shadow:0 0 9px rgba(200,241,63,.38)}
+
+/* Barras divisórias que carregam em lima e retornam em amarelo. */
+.observations li{position:relative;border-bottom:0}
+.observations li::after{position:absolute;right:0;bottom:0;left:0;height:2px;content:"";background:var(--yellow);transform:scaleX(.12);transform-origin:left;animation:dividerCharge 4.8s ease-in-out infinite}
+.observations li:nth-child(2)::after{animation-delay:-1.6s}.observations li:nth-child(3)::after{animation-delay:-3.2s}
+@keyframes dividerCharge{0%,100%{transform:scaleX(.12);background:var(--yellow)}50%{transform:scaleX(1);background:var(--lime)}}
+
+/* Movimento suave de sombra e escala nos títulos. */
+@keyframes titlePulse{0%,100%{transform:scale(1);text-shadow:0 0 0 rgba(200,241,63,0)}50%{transform:scale(1.025);text-shadow:0 0 13px rgba(200,241,63,.48),0 0 30px rgba(200,241,63,.2)}}
+.film-copy h1,.film-copy .large,.section h2,.cinema-photo__copy h2,.large-quote,.signature-name{transform-origin:left center;animation:titlePulse 5.6s ease-in-out infinite}
+@media(max-width:700px){.method-grid{grid-template-columns:1fr;gap:34px}.method-media{justify-self:stretch;max-width:420px;width:100%;margin:0 auto}.method-video{aspect-ratio:4/3;max-height:360px}.contact-signature{min-height:0}.contact-photo{aspect-ratio:1/1}.signature-content{inset:auto;padding:18px 14px 14px}.topbar>.brand{min-height:54px;padding-left:15px}.topbar>.brand .brand-sub{font-size:12px}.footer-brand .brand-name{font-size:46px}.footer-brand .brand-sub{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.film-copy h1,.film-copy .large,.section h2,.cinema-photo__copy h2,.large-quote,.signature-name{animation:none;transform:none;text-shadow:0 0 8px rgba(200,241,63,.2)}.method-media{animation:none}.observations li::after{animation:none;transform:scaleX(1);background:var(--lime)}}
+
+/* Faixa de marca deslizante para preencher o intervalo após a sessão. */
+.motivation-marquee{position:relative;width:100%;margin:clamp(54px,8vw,112px) 0 0;padding:clamp(18px,3vw,34px) 0;overflow:hidden;border-block:2px solid var(--lime);box-shadow:0 -1px 15px rgba(200,241,63,.13),0 1px 15px rgba(200,241,63,.13)}
+.motivation-marquee__track{display:flex;width:max-content;animation:motivationSlide 21s linear infinite}
+.motivation-marquee__track span{display:block;flex:0 0 auto;padding-right:.7em;white-space:nowrap;font-family:var(--display);font-size:clamp(62px,11.5vw,164px);line-height:.94;letter-spacing:-.025em;color:var(--lime);text-shadow:0 0 12px rgba(200,241,63,.42),0 0 34px rgba(200,241,63,.24),0 0 70px rgba(200,241,63,.13)}
+@keyframes motivationSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.motivation-marquee{margin-top:52px;padding:18px 0;border-width:1px}.motivation-marquee__track{animation-duration:16s}.motivation-marquee__track span{font-size:clamp(58px,15vw,88px)}}
+@media(prefers-reduced-motion:reduce){.motivation-marquee__track{animation:none}.motivation-marquee__track span{font-size:clamp(48px,8vw,100px)}}
